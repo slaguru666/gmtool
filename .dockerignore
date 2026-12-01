@@ -6,3 +6,4 @@ ios
 resources
 .superpowers
 *.log
+.env

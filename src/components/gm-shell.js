@@ -95,6 +95,7 @@ export class GmShell extends HTMLElement {
     this.stamps = this.store.get('stamps', {});
     this.cast = this.store.get('cast', []);
     this.querySelector('dice-tray').systemId = scenario.meta.system;
+    this.querySelector('npc-tray').context = { title: scenario.meta.title, system: scenario.meta.system };
     this.revealedClues = this.store.get('revealedClues', []);
     const net = this.querySelector('clue-net');
     net.clues = this.scenario.clues || [];
