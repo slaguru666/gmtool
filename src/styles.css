@@ -163,6 +163,16 @@ parking-lot[hidden] { display: none; }
 .art-endpoint-save { border: none; padding: 9px 16px; border-radius: 8px; background: #1e3a52; color: #dcefff; font-weight: 700; font-size: 12px; }
 .thumb--gen { outline: 1px solid #3f7fb0; }
 
+/* NPC polish (Ollama) */
+.npc-gen-row { display: flex; gap: 10px; align-items: center; }
+.npc-gen-row .generate { flex: 1; }
+.npc-config { display: flex; gap: 8px; flex-wrap: wrap; }
+.npc-llm-input { flex: 1 1 160px; min-width: 0; background: #161d27; border: 1px solid #2a3542; border-radius: 8px; padding: 9px 11px; color: #e7eef6; font-size: 12px; }
+.npc-llm-save { border: none; padding: 9px 16px; border-radius: 8px; background: #1e3a52; color: #dcefff; font-weight: 700; font-size: 12px; }
+.npc-status { font-size: 11px; color: #8fa1b4; } .npc-status:empty { display: none; }
+.npc-btn.polish { background: #2d2550; color: #e4dcff; } .npc-btn[disabled] { opacity: .45; }
+.npc-polished { font-size: 10px; font-weight: 600; color: #b9a8ff; margin-left: 6px; }
+
 /* ===== iPad / large-screen layout pass ===== */
 
 /* Open trays fill the whole stage as solid panels (not a thin top strip). */

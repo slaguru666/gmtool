@@ -54,7 +54,8 @@ Components are dumb renderers that emit events; the shell wires them together.
 | `src/core/format.js` | Elapsed + drift display formatting |
 | `src/dice/roller.js` | Seedable dice core (pools, modifiers) |
 | `src/dice/rulepacks/` | System interpreters (Year-Zero, CoC d100, BRP d100, VANITY d6, Panic & Glory, Dee Sanction) + registry |
-| `src/npc/` | NPC generator (`generator.js`) + genre table packs (`packs/noir.js`) |
+| `src/npc/` | NPC generator (`generator.js`) + genre table packs (`packs/noir.js`) + optional LLM `polish.js` |
+| `src/llm/ollama.js` | Ollama chat client (tuned defaults for `inkling-2-small:cloud`) behind the `/ollama` gateway |
 | `src/art/` | Pencil-art library search (`search.js`) + tagged manifest; online `generate.js` (configurable endpoint) + `library.js` (persisted, capped generated-art cache) |
 | `src/clues/safety-net.js` | Clue safety-net engine (essential-gap + solvability) |
 | `src/con/schedule.js` | Pure convention-schedule analysis (live / up-next / done / upcoming) |
@@ -142,6 +143,31 @@ in. Paste your endpoint URL into the tray's ⚙ field (persisted). The endpoint 
 and must reply JSON with an image under `image` | `src` | `url` | `dataUrl` (a `data:` URL makes the
 result offline-cacheable), plus optional `label` / `tags`. With no endpoint or no network the Generate
 button is disabled and the library stays fully searchable — the network is never load-bearing.
+
+### NPC "Polish" (Ollama)
+
+The NPC tray rolls from offline tables as before. When there is a network, **✨ Polish** sends the
+rolled NPC, your seed and the scenario title to an Ollama chat model, which rewrites the five traits
+so they fit together. The name is kept, and on any failure (offline, slow, bad reply) the table
+version stays — the network is never load-bearing.
+
+It is tuned for **`inkling-2-small:cloud`** (`src/llm/ollama.js`): thinking off for table-speed
+replies, temperature 1 / top_p 1, a 400-token output cap, a 20 s timeout, and prompt-requested JSON
+parsed leniently (Ollama's cloud has no structured outputs). The ⚙ in the tray changes the URL or model.
+
+The app talks to a same-origin `/ollama` gateway (Caddy in the container, the Vite proxy in dev), so
+there is no CORS setup and no key in the browser. Point it at Ollama with a `.env` (see
+[`.env.example`](.env.example)):
+
+- **A signed-in Ollama** (`ollama signin`, then `ollama pull inkling-2-small:cloud`) — the default
+  upstream is the docker host's port 11434. On Linux, Ollama must listen beyond loopback for the
+  container to reach it (`OLLAMA_HOST=0.0.0.0`).
+- **Ollama's cloud API directly** — `OLLAMA_UPSTREAM=https://ollama.com` plus `OLLAMA_API_KEY`.
+
+The gateway forwards only `POST /ollama/api/chat`, but anyone who can load the site can call it, so
+put the site behind access control if it is public and the upstream is your paid cloud account. The
+native iPad wrapper has no gateway: set a full Ollama URL in ⚙ (that Ollama needs `OLLAMA_ORIGINS`
+to allow the app).
 
 ## Docs
 

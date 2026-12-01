@@ -12,3 +12,6 @@ dist/
 /ios/capacitor-cordova-ios-plugins/
 *.xcuserstate
 .DS_Store
+
+# Local secrets (Ollama upstream / API key)
+.env
