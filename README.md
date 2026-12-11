@@ -147,6 +147,7 @@ button is disabled and the library stays fully searchable — the network is nev
 
 - Design: [`docs/superpowers/specs/2026-07-20-gm-director-design.md`](docs/superpowers/specs/2026-07-20-gm-director-design.md)
 - Slice 1 plan: [`docs/superpowers/plans/2026-07-20-director-slice1.md`](docs/superpowers/plans/2026-07-20-director-slice1.md)
+- Reference notes (third-party dice app study): [`docs/reference/loreforge-dice-notes.md`](docs/reference/loreforge-dice-notes.md)
 
 ---
 
