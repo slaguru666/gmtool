@@ -219,3 +219,17 @@ parking-lot[hidden] { display: none; }
   .run-board { max-width: 1100px; }
   .art-results { grid-template-columns: repeat(6, 1fr); }
 }
+
+/* Agent test table (agents.html) */
+.agents-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 10px 14px; background: #12171f; border-bottom: 1px solid #263041; font-size: 13px; }
+.agents-bar input, .agents-bar select { background: #161d27; border: 1px solid #2a3542; border-radius: 6px; color: #e7eef6; padding: 4px 6px; width: auto; max-width: 220px; }
+.agents-bar input[type=number] { width: 64px; }
+.agents-bar button { border: none; padding: 7px 14px; border-radius: 7px; background: #1c8a5a; color: #eafff4; font-weight: 700; }
+.agents-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(640px, 1fr); gap: 0; }
+.agent-table { display: flex; flex-direction: column; gap: 10px; padding: 12px; }
+.agent-board-wrap svg { width: 100%; height: auto; border-radius: 10px; border: 1px solid #24352a; }
+.agent-log { list-style: none; margin: 0; padding: 10px; max-height: 38vh; overflow-y: auto; background: #0f141b; border: 1px solid #263041; border-radius: 10px; font-size: 13px; line-height: 1.45; }
+.agent-log .line { padding: 2px 0; }
+.agent-log .line.clue { color: #9cffc4; } .agent-log .line.note { color: #8fa1b4; font-style: italic; }
+.agents-main gm-shell { border-left: 1px solid #263041; }
+@media (max-width: 1200px) { .agents-main { grid-template-columns: 1fr; } }
