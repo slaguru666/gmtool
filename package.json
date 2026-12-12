@@ -10,6 +10,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "gen:scenario": "node tools/md-to-scenario.mjs",
+    "agents": "node tools/agent-session.mjs",
     "gen:icons": "node tools/gen-icons.mjs",
     "gen:art": "node tools/gen-art-placeholders.mjs",
     "ios:add": "npm run build && cap add ios",

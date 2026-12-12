@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Director — agent test table</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body class="agents-page">
+    <header class="agents-bar">
+      <strong>Agent test table</strong>
+      <label>Scenario <select data-role="scenario"></select></label>
+      <label>Seed <input data-role="seed" type="number" value="7" /></label>
+      <label>Players <input data-role="players" type="number" min="1" max="6" value="2" /></label>
+      <button data-role="step">Step</button>
+      <button data-role="play">Play</button>
+      <button data-role="reset">Reset</button>
+      <span data-role="status"></span>
+    </header>
+    <div class="agents-main">
+      <agent-table></agent-table>
+      <gm-shell></gm-shell>
+    </div>
+    <script type="module" src="/src/agents-demo.js"></script>
+  </body>
+</html>

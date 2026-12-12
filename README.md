@@ -38,6 +38,58 @@ npm run preview   # serve the production build
 
 Requires Node ≥ 18. No runtime framework — the only dependencies are dev tools (Vite, Vitest, jsdom).
 
+## Agent test table (GM + Player agents)
+
+Two scripted agents play a scenario against the app's own tools, so you can test them without a
+table of humans. The **GM agent** frames each timeline beat, writes narration and draws the scene;
+the **Player agents** draw their tokens, declare actions, roll when asked and note the clues they
+find. They take turns at one shared table (an append-only message log), and every turn goes
+through the real tools: rule-packs read the rolls, the clue safety-net picks what to reveal (and
+catches missed essentials via their `fallback`), and the NPC generator supplies walk-ons when a
+scenario has no cast. Everything is seeded, so the same seed replays the same session.
+
+**In the browser** (draws and writes to the screen, and drives a live `<gm-shell>` beside it):
+
+```bash
+npm run dev        # then open http://localhost:5173/agents.html
+```
+
+Pick a scenario, seed and player count, then **Step** one round at a time or **Play**. On the
+right, the real Director Rail stamps each beat, the clue-net ticks off reveals, and player notes
+land in the parking lot.
+
+**In the terminal** (no browser needed):
+
+```bash
+npm run agents                                    # AFTERIMAGE, seed 7, 2 players
+npm run agents -- --scenario day-one --seed 3 --players 4 --svg board.svg --json transcript.json
+```
+
+`--svg` saves the final board drawing; `--json` saves every message (draws, roll requests, rolls,
+verdicts, clues, notes) for inspection.
+
+| Unit | Responsibility |
+|---|---|
+| `src/agents/table.js` | The shared table: message log + subscribe (message kinds documented inline) |
+| `src/agents/gm-agent.js` | GM agent: resolves player actions and rolls, reveals clues, frames beats, draws scenes |
+| `src/agents/player-agent.js` | Player agent: draws its token, picks an action, answers roll requests, takes notes |
+| `src/agents/session.js` | `createSession({ scenario, seed, players })` → `step()` one round / `run()` to the end |
+| `src/agents/board.js` | Draw ops → SVG (shared by the screen component and the CLI) |
+| `src/agents/checks.js` | Which dice each rule-pack rolls for a check, and pass/fail across verdict shapes |
+| `src/agents/shell-bridge.js` | `bindShell(session, shell)` mirrors a session into a live `<gm-shell>` |
+| `src/components/agent-table.js` | `<agent-table>` — the board + written log on screen |
+| `agents.html` · `src/agents-demo.js` · `tools/agent-session.mjs` | Browser demo page and terminal runner |
+
+To test a tool with the agents in Vitest, build a session and assert on its messages or on the
+shell it drove (see `tests/agents/`):
+
+```js
+const s = createSession({ scenario: afterimage, seed: 7 });
+bindShell(s, shell);   // optional: exercise the real <gm-shell>
+s.run();
+expect(shell.revealedClues).toContain('c1');
+```
+
 ## Architecture
 
 Vanilla ES modules and **Web Components** (light DOM) over a thin core of pure, deterministic
