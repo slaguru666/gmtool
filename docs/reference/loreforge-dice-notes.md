@@ -107,19 +107,20 @@ thrown by tapping **Roll** or flicking the tray, and tumble with physics, sound 
 
 ## Where this could apply in gmtool
 
-gmtool today: a seedable `rollPool` in `src/dice/roller.js`, rule-packs in
-`src/dice/rulepacks/`, an 84-line `<dice-tray>` component, namespaced `localStorage`, and no
-runtime framework. The Director is offline-first and tablet-sized, so the 3D tray, accounts
+gmtool today (as of this review): `rollPool` in `src/dice/roller.js`, which takes an injected
+RNG (the `<dice-tray>` passes `Math.random`); rule-packs in `src/dice/rulepacks/`; a small
+`<dice-tray>` web component (`src/components/dice-tray.js`); namespaced `localStorage` via
+`createStore` in `src/core/store.js`; and no runtime framework or runtime dependencies. The Director is offline-first and tablet-sized, so the 3D tray, accounts
 and live rooms are poor fits; the cheap wins are in the engine contract and the tray UI.
 
 | Idea | Fit | Note |
 | --- | --- | --- |
 | Rich roll result object (formula, breakdown, verdict + tone, copy text, re-run input) | High | Rule-packs already interpret rolls; standardise what they return so history and display share one shape. |
-| Verdict badge with tone colours | High | Maps directly onto rule-pack outcomes (success / crit / fumble / panic). |
+| Verdict badge with tone colours | High | Maps directly onto rule-pack outcomes (e.g. BRP/CoC success levels, VANITY stumble, panic bands). |
 | Roll history sheet with re-roll, capped and persisted | High | Useful at the table for "what did I just roll?". |
 | Pool builder: tap-to-add dice with count badges, mod stepper, live formula on the roll button | High | Replaces typing; big touch targets suit the iPad. |
 | Keep high/low and explode as generic options | Medium | Only if a supported system needs them. |
-| `crypto.getRandomValues` default RNG, seeded RNG kept for tests | Medium | Small change in `roller.js`. |
+| `crypto.getRandomValues` default RNG, injected RNG kept for tests | Medium | `roller.js` already takes an RNG; only the tray's `Math.random` default needs swapping. |
 | Semantic theme tokens + `data-theme` palettes | Medium | A light "daylight con hall" palette may read better than dark on a tablet under bright lights. |
 | Collapsible tool dock; bottom sheets on `<dialog>` | Medium | Fits the existing tray tools without a framework. |
 | Copy roll as text / share card | Low–medium | Text copy is trivial; image card is optional polish. |
